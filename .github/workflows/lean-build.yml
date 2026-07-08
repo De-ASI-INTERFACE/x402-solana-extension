@@ -1,0 +1,48 @@
+name: Lean 4 Build and Verify
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/formal-models/**'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/formal-models/**'
+      - 'lakefile.lean'
+      - 'lean-toolchain'
+
+jobs:
+  build:
+    name: Build and verify x402-Solana Lean 4 formal models
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean version manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Install Lean toolchain
+        run: elan toolchain install $(cat lean-toolchain)
+
+      - name: Cache Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake
+            ~/.elan
+          key: ${{ runner.os }}-lean-${{ hashFiles('lean-toolchain', 'lakefile.lean') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-
+
+      - name: Build all formal models
+        run: lake build
+
+      - name: Type-check all theorems
+        run: lake check
