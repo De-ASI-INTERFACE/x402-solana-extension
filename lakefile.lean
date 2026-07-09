@@ -20,10 +20,7 @@ package «X402Solana» where
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4" @ "v4.14.0"
 
-lean_lib «X402Solana.Shared» where
-  srcDir := "docs/formal-models/shared"
-  globs := #[.submodules `X402Solana]
-
-lean_lib «X402Solana.PaymentVerification» where
-  srcDir := "docs/formal-models/payment-verification"
+@[default_target]
+lean_lib «X402Solana» where
+  roots := #[`X402Solana]
   globs := #[.submodules `X402Solana]
