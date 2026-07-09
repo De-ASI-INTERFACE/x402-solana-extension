@@ -10,9 +10,9 @@ namespace X402Solana.Jupiter
 
 /-- Jupiter swap route record -/
 structure SwapRoute where
-  input_mint    : Nat
-  output_mint   : Nat
-  amount_in     : Nat
+  input_mint     : Nat
+  output_mint    : Nat
+  amount_in      : Nat
   min_amount_out : Nat  -- slippage-protected minimum
   deriving Repr
 
