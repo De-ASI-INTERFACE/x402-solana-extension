@@ -62,7 +62,7 @@ references:
     repository-code: 'https://github.com/De-ASI-INTERFACE/deasi-lean4'
   - type: software
     title: x402 Open Standard
-    authors:
+    authors: Richard Arlie Charles Patterson
       - name: x402 Foundation
     repository-code: 'https://github.com/x402-foundation/x402'
     url: 'https://x402.org'
